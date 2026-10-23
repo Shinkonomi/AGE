@@ -1,4 +1,5 @@
 # All-Star Game Engine
+# HOPEFULLY SOMEDAY IN THE FUTURE I WILL COMPLETE THIS PROJECT USING VULKAN BUT IDK WHEN THAT IS
 
 ![ALL STAR GAME ENGINE](https://github.com/Shinkonomi/ARE/blob/main/images/AGELogo.png "All Star Game Engine")
 
