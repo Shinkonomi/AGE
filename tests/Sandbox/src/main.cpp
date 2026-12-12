@@ -24,8 +24,8 @@ int main(void) {
 	if (returnedValueFromRHI > 0)
 		exit(returnedValueFromRHI);
 
-	std::string vertexShaderSource = readShaderSource("shaders\\vertexShader.glsl");
-	std::string fragmentShaderSource = readShaderSource("shaders\\fragmentShader.glsl");
+	//std::string vertexShaderSource = readShaderSource("shaders\\vertexShader.glsl");
+	//std::string fragmentShaderSource = readShaderSource("shaders\\fragmentShader.glsl");
 
 	exit(returnedValueFromRHI);
 }

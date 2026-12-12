@@ -43,7 +43,7 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
@@ -118,16 +118,19 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>..\..\build;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);..\..\build\*.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>C:\VulkanSDK\1.4.363.1\Lib;A:\AGE\Engine\3rdparty\lib;..\..\build;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);..\..\build\*.lib;..\..\3rdparty\lib\*.lib;C:\VulkanSDK\1.4.363.1\Lib\*.lib</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
       <Command>$(OutDir)$(TargetName)$(TargetExt)</Command>
     </PostBuildEvent>
     <PreBuildEvent>
-      <Command>xcopy /y /d "..\..\Engine\Runtime\RHI\src\RHI.h" ".\include"
-xcopy /y /d "..\..\build\*" "$(OutDir)"
-xcopy /y /d ".\shaders\*" "$(OutDir)shaders"</Command>
+      <Command>xcopy /y /d /i "$(ProjectDir)..\..\Engine\Runtime\RHI\src\RHI.h" "$(ProjectDir)include\"
+
+xcopy /y /d /i "$(ProjectDir)..\..\build\*" "$(ProjectDir)bin\"
+
+xcopy /y /d /i "$(ProjectDir)shaders\*" "$(ProjectDir)bin\shaders\"
+</Command>
     </PreBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
