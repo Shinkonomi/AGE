@@ -113,7 +113,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>.\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>A:\AGE\Engine;.\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -166,6 +166,14 @@ xcopy /y /d ".\shaders\*" "$(OutDir)shaders"</Command>
   <ItemGroup>
     <None Include="shaders\fragmentShader.glsl" />
     <None Include="shaders\vertexShader.glsl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Engine\Runtime\Core\Core.vcxproj">
+      <Project>{8a5b7293-88a2-472a-be16-02d629acfe2b}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Engine\Runtime\RHI\RHI.vcxproj">
+      <Project>{3397f3db-a4c3-4f23-b67b-53dc066d545a}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

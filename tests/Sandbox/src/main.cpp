@@ -2,7 +2,8 @@
 #include <fstream>
 #include <string>
 
-#include "RHI.h"
+#include <Runtime/Core/src/core.h>
+
 
 std::string readShaderSource(const char* filePath) {
 		std::string content;
@@ -19,13 +20,18 @@ std::string readShaderSource(const char* filePath) {
 	}
 
 int main(void) {
-	// First call to the RHI
-	int returnedValueFromRHI = RHI::createWindow(1280, 720, "All Star Game Engine - Test Window");
-	if (returnedValueFromRHI > 0)
-		exit(returnedValueFromRHI);
+	AGE::Core::AGEApplication app;
+
+	try {
+		app.run(1280, 720, "AGE Sandbox (VULKAN)");
+	}
+	catch (const std::exception& e) {
+		std::cerr << e.what() << std::endl;
+		return EXIT_FAILURE;
+	}
 
 	//std::string vertexShaderSource = readShaderSource("shaders\\vertexShader.glsl");
 	//std::string fragmentShaderSource = readShaderSource("shaders\\fragmentShader.glsl");
 
-	exit(returnedValueFromRHI);
+	return EXIT_SUCCESS;
 }
