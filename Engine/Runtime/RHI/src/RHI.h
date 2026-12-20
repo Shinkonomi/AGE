@@ -8,6 +8,7 @@
 
 #include <cstdint>
 
+#define GLFW_INCLUDE_VULKAN
 #include <GLFW/glfw3.h>
 
 namespace AGE {
@@ -16,8 +17,12 @@ namespace AGE {
 			VULKAN
 		};
 		RHI_API class API {
+		private:
+			static VkInstance _vulkanInstance;
+			API_TYPE apiType;
 		public:
-			RHI_API void init(API_TYPE type);
+			API(API_TYPE apiType) : apiType(apiType) {}
+			RHI_API void init();
 			RHI_API void cleanup();
 		};
 	}
