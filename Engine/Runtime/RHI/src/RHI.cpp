@@ -14,7 +14,50 @@
 
 using namespace AGE::RHI;
 
+// Vulkan Validation layers
+#ifdef NDEBUG
+	constexpr bool IS_DEBUG = false;
+#else
+	constexpr bool IS_DEBUG = true;
+#endif
+
+const std::vector<const char*> vulkanValidationLayers = {
+	"VK_LAYER_KHRONOS_validation"
+};
+
+inline constexpr bool checkVulkanValidationLayersSupport() {
+	uint32_t layerCount = 0;
+	vkEnumerateInstanceLayerProperties(&layerCount, nullptr);
+
+	std::vector<VkLayerProperties> availableLayers(layerCount);
+	vkEnumerateInstanceLayerProperties(&layerCount, availableLayers.data());
+
+	for (const char* layerName : vulkanValidationLayers) {
+		bool layerFound = false;
+
+		for (const auto& layerProperties : availableLayers) {
+			if (std::string_view(layerName) == std::string_view(layerProperties.layerName)) {
+				layerFound = true;
+				break;
+			}
+		}
+
+		if (!layerFound) {
+			return false;
+		}
+	}
+
+	return true;
+}
+
+
 void _vkCreateInstance(VkInstance& instance) {
+	if constexpr (IS_DEBUG) {
+		if (!checkVulkanValidationLayersSupport()) {
+			throw std::runtime_error("Requested validation layers are not supported!");
+		}
+	}
+
 	VkApplicationInfo vulkanAppInfo{};
 	vulkanAppInfo.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
 	vulkanAppInfo.pApplicationName = "AGE Game";
@@ -60,9 +103,13 @@ void _vkCreateInstance(VkInstance& instance) {
 	createInfo.enabledExtensionCount = static_cast<uint32_t>(requiredExtensions.size());
 	createInfo.ppEnabledExtensionNames = requiredExtensions.data();
 
-
-
-	createInfo.enabledLayerCount = 0;
+	if constexpr (IS_DEBUG) {
+		createInfo.enabledLayerCount = static_cast<uint32_t>(vulkanValidationLayers.size());
+		createInfo.ppEnabledLayerNames = vulkanValidationLayers.data();
+	}
+	else {
+		createInfo.enabledLayerCount = 0;
+	}
 
 	if (vkCreateInstance(&createInfo, nullptr, &instance) != VK_SUCCESS) {
 		throw std::runtime_error("Failed to create vulkan instance!");
